@@ -7,8 +7,8 @@ import '../../listings/models/listing.dart';
 
 /// Photo d'un brouillon : fichier local (nouvelle) ou URL (déjà en ligne).
 class DraftPhoto {
-  const DraftPhoto.local(XFile this.file) : url = null;
-  const DraftPhoto.remote(String this.url) : file = null;
+  DraftPhoto.local(XFile this.file) : url = null;
+  DraftPhoto.remote(String this.url) : file = null;
 
   final XFile? file;
   final String? url;
