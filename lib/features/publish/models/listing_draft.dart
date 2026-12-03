@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:cross_file/cross_file.dart';
 
@@ -10,6 +12,7 @@ class DraftPhoto {
 
   final XFile? file;
   final String? url;
+  late final Future<Uint8List> bytes = file!.readAsBytes();
 }
 
 /// Brouillon d'annonce rempli au fil des étapes.
