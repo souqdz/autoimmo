@@ -22,8 +22,10 @@ flutter create --platforms=android,web .
 Le dépôt utilise `XFile` et `uploadBinary` pour que la sélection et l'envoi des photos fonctionnent sur Android et dans le navigateur.
 
 ### Android
-flutter create --org dz.votrenom --project-name autoimmo --platforms=android autoimmo_app
-Copier `lib/` et `pubspec.yaml` dans `autoimmo_app/`, supprimer `test/widget_test.dart`.
+Pour générer les plateformes dans le dépôt existant, exécutez une seule fois :
+```bash
+flutter create --platforms=android,web .
+```
 
 Ajouter dans `android/app/src/main/AndroidManifest.xml`, juste avant `<application` :
     <uses-permission android:name="android.permission.INTERNET"/>
