@@ -8,7 +8,7 @@
    une seule fois chacun.)
 3. Authentication → Providers → Email : pour les tests, désactiver
    « Confirm email » (sinon l'utilisateur doit cliquer un lien avant de se connecter).
-4. Project Settings → API : noter `Project URL` et la clé `anon public`.
+4. Project Settings → API : noter `Project URL` et la clé `publishable`.
    (Ne JAMAIS mettre la clé `service_role` dans l'application.)
 
 ## 2. Préparer Android et le Web
