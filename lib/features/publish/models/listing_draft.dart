@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:cross_file/cross_file.dart';
 
 import '../../listings/models/listing.dart';
 
 /// Photo d'un brouillon : fichier local (nouvelle) ou URL (déjà en ligne).
 class DraftPhoto {
-  const DraftPhoto.local(String this.path) : url = null;
-  const DraftPhoto.remote(String this.url) : path = null;
+  const DraftPhoto.local(XFile this.file) : url = null;
+  const DraftPhoto.remote(String this.url) : file = null;
 
-  final String? path;
+  final XFile? file;
   final String? url;
 }
 
