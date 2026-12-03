@@ -92,9 +92,14 @@ alter table public.favorites enable row level security;
 alter table public.reports   enable row level security;
 alter table public.blocked_users enable row level security;
 
--- Profils : lisibles par tous, modifiables par leur propriétaire
+-- Profils : lecture publique limitée aux champs non sensibles.
+-- Le numéro de téléphone du profil ne doit pas être exposé via l'API.
 create policy "profiles_select_all" on public.profiles
   for select using (true);
+
+revoke select on public.profiles from anon, authenticated;
+grant select (id, full_name, account_type, verified, created_at)
+  on public.profiles to anon, authenticated;
 
 create policy "profiles_update_own" on public.profiles
   for update to authenticated
