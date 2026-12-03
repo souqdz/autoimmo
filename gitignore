@@ -1,0 +1,17 @@
+# أسرار: لا ترفعها أبداً
+dart_defines.json
+android/key.properties
+*.jks
+*.keystore
+
+# ملفات تُولَّد تلقائياً
+.dart_tool/
+build/
+.gradle/
+local.properties
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+*.iml
+.DS_Store
