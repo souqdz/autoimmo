@@ -540,7 +540,7 @@ class StepPhotos extends StatelessWidget {
                             ),
                           )
                         : FutureBuilder<Uint8List>(
-                            future: draft.photos[i].file!.readAsBytes(),
+                            future: draft.photos[i].bytes,
                             builder: (context, snapshot) {
                               if (snapshot.hasData) {
                                 return Image.memory(snapshot.data!, fit: BoxFit.cover);
