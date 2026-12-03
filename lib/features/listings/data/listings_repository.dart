@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:cross_file/cross_file.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -255,12 +255,12 @@ class ListingsRepository {
         () async {
           final photo = photos[i];
           if (photo.url != null) return photo.url!; // déjà en ligne
-          final localPath = photo.path!;
-          final remotePath = '$userId/$stamp-$i.${_extension(localPath)}';
-          await storage.upload(
+          final localFile = photo.file!;
+          final remotePath = '$userId/$stamp-$i.${_extension(localFile.name)}';
+          await storage.uploadBinary(
             remotePath,
-            File(localPath),
-            fileOptions: FileOptions(contentType: _mime(localPath)),
+            await localFile.readAsBytes(),
+            fileOptions: FileOptions(contentType: _mime(localFile.name)),
           );
           uploaded.add(remotePath);
           return storage.getPublicUrl(remotePath);

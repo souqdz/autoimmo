@@ -4,20 +4,38 @@
 1. https://supabase.com → New project (région la plus proche, ex. Frankfurt/Paris).
 2. SQL Editor → coller et exécuter `supabase/schema.sql`.
    (Projet déjà créé avec une version précédente ? Exécuter plutôt
-   `supabase/migration_01_reports_and_account_deletion.sql` puis `supabase/migration_02_block_users.sql`,
+   `supabase/migration_01_reports_and_account_deletion.sql`, `supabase/migration_02_block_users.sql` puis `supabase/migration_03_profile_privacy.sql`,
    une seule fois chacun.)
 3. Authentication → Providers → Email : pour les tests, désactiver
    « Confirm email » (sinon l'utilisateur doit cliquer un lien avant de se connecter).
-4. Project Settings → API : noter `Project URL` et la clé `anon public`.
+4. Project Settings → API : noter `Project URL` et la clé `publishable`.
    (Ne JAMAIS mettre la clé `service_role` dans l'application.)
 
-## 2. Préparer l'app Android
+## 2. Préparer Android et le Web
+
+Le dépôt contient le code Flutter partagé, mais pas encore les dossiers de plateforme générés (`android/` et `web/`). À la racine du projet, générez-les une seule fois :
+
+```bash
+flutter create --platforms=android,web .
+```
+
+Le dépôt utilise `XFile` et `uploadBinary` pour que la sélection et l'envoi des photos fonctionnent sur Android et dans le navigateur.
+
+### Android
 flutter create --org dz.votrenom --project-name autoimmo --platforms=android autoimmo_app
 Copier `lib/` et `pubspec.yaml` dans `autoimmo_app/`, supprimer `test/widget_test.dart`.
 
 Ajouter dans `android/app/src/main/AndroidManifest.xml`, juste avant `<application` :
     <uses-permission android:name="android.permission.INTERNET"/>
 (sans elle, l'app fonctionne en debug mais pas en release / Play Store).
+
+### Web
+
+```bash
+flutter build web --release --dart-define-from-file=dart_defines.json
+```
+
+Publiez le contenu de `build/web/` sur un hébergeur statique HTTPS (par exemple Firebase Hosting, Netlify ou Vercel). Ajoutez ensuite le domaine public dans Supabase → Authentication → URL Configuration → Redirect URLs.
 
 ## 3. Lancer
 flutter pub get

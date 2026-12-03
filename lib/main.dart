@@ -17,7 +17,7 @@ Future<void> main() async {
 
   await Supabase.initialize(
     url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.anonKey,
+    publishableKey: SupabaseConfig.publishableKey,
   );
   runApp(const AutoImmoApp());
 }
@@ -65,7 +65,7 @@ class _MissingConfigApp extends StatelessWidget {
               'Lancez :\n'
               'flutter run \\\n'
               '  --dart-define=SUPABASE_URL=https://xxxx.supabase.co \\\n'
-              '  --dart-define=SUPABASE_ANON_KEY=eyJ...',
+              '  --dart-define=SUPABASE_PUBLISHABLE_KEY=eyJ...',
               textDirection: TextDirection.ltr,
               style: TextStyle(fontSize: 15, height: 1.5),
             ),
