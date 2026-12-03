@@ -4,7 +4,7 @@
 1. https://supabase.com → New project (région la plus proche, ex. Frankfurt/Paris).
 2. SQL Editor → coller et exécuter `supabase/schema.sql`.
    (Projet déjà créé avec une version précédente ? Exécuter plutôt
-   `supabase/migration_01_reports_and_account_deletion.sql` puis `supabase/migration_02_block_users.sql`,
+   `supabase/migration_01_reports_and_account_deletion.sql`, `supabase/migration_02_block_users.sql` puis `supabase/migration_03_profile_privacy.sql`,
    une seule fois chacun.)
 3. Authentication → Providers → Email : pour les tests, désactiver
    « Confirm email » (sinon l'utilisateur doit cliquer un lien avant de se connecter).
