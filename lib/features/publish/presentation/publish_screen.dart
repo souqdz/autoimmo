@@ -145,7 +145,7 @@ class _PublishScreenState extends State<PublishScreen> {
       if (!mounted) return;
       setState(() {
         for (final f in files.take(remaining)) {
-          final known = _draft.photos.any((p) => p.path == f.path);
+          final known = _draft.photos.any((p) => p.file?.path == f.path);
           if (!known) _draft.photos.add(DraftPhoto.local(f));
         }
       });
