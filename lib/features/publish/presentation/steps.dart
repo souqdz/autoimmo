@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -539,7 +539,26 @@ class StepPhotos extends StatelessWidget {
                               child: Icon(Icons.broken_image_outlined),
                             ),
                           )
-                        : Image.file(File(draft.photos[i].path!), fit: BoxFit.cover),
+                        : FutureBuilder<Uint8List>(
+                            future: draft.photos[i].file!.readAsBytes(),
+                            builder: (context, snapshot) {
+                              if (snapshot.hasData) {
+                                return Image.memory(snapshot.data!, fit: BoxFit.cover);
+                              }
+                              if (snapshot.hasError) {
+                                return const ColoredBox(
+                                  color: Colors.black12,
+                                  child: Icon(Icons.broken_image_outlined),
+                                );
+                              }
+                              return const ColoredBox(
+                                color: Colors.black12,
+                                child: Center(
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                              );
+                            },
+                          ),
                     if (i == 0)
                       PositionedDirectional(
                         bottom: 0,
