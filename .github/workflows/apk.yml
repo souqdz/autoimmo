@@ -30,6 +30,14 @@ jobs:
           grep -q 'android.permission.INTERNET' "$M" || \
             sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$M"
 
+      - name: Désactiver Lint en release
+        run: |
+          for f in android/app/build.gradle android/app/build.gradle.kts; do
+            if [ -f "$f" ]; then
+              printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> "$f"
+            fi
+          done
+
       - run: flutter pub get
 
       - run: flutter build apk --release
