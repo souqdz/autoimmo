@@ -1,0 +1,40 @@
+name: Construire APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Créer le dossier Android s'il manque
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.souqdz --project-name autoimmo .
+          fi
+
+      - name: Ajouter la permission Internet
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' "$M" || \
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$M"
+
+      - run: flutter pub get
+
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autoimmo-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
